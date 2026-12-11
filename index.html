@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvatore Cottone</title>
+<meta name="description" content="Salvatore Cottone: operations, project coordination and international client relationships in Barcelona. Italian, Spanish, Portuguese, English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a Vignelli/Solari departure board. One visual world (single theme): black board, signal orange, white type. Layout: header strip → board with 3 flap tiles → timetable rows → language "lines" → arrival/contact. */
+:root{--board:#0f1012;--panel:#1a1c1f;--rule:#2c2f33;--ink:#f2f1ec;--mute:#9a9da2;--sig:#ff7a1a;--disp:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--board);color:var(--ink);font:400 17px/1.5 var(--disp);font-stretch:100%}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{border-bottom:1px solid var(--rule);background:#000}
+.strip .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.who{font-weight:800;font-stretch:90%;letter-spacing:.02em;text-transform:uppercase;font-size:15px}
+.who b{color:var(--sig);font-weight:800}
+.clock{font-size:13px;color:var(--mute);margin-left:auto}
+.clock span{color:var(--ink)}
+.langs{display:flex;gap:4px}
+.langs button{font:700 12px/1 var(--mono);letter-spacing:.05em;background:transparent;color:var(--mute);border:1px solid var(--rule);padding:8px 9px;cursor:pointer;border-radius:2px}
+.langs button[aria-pressed="true"]{background:var(--sig);color:#000;border-color:var(--sig)}
+@media (max-width:560px){.clock{display:none}.langs{margin-left:auto}}
+</style>
+<header class="strip">
+  <div class="wrap">
+    <div class="who"><b>■</b> Salvatore Cottone</div>
+    <div class="clock mono" aria-hidden="true">BCN <span id="clock">--:--</span></div>
+    <nav class="langs" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.board{padding:clamp(40px,7vw,88px) 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sig);margin:0 0 22px}
+.eyebrow::before{content:"";width:28px;height:28px;background:var(--sig);border-radius:50%;flex:none;box-shadow:inset 0 0 0 9px var(--sig),inset 0 0 0 10px #000}
+h1{font-weight:800;font-stretch:78%;font-size:clamp(42px,7.4vw,96px);line-height:.92;letter-spacing:.005em;text-transform:uppercase;margin:0;perspective:600px}
+h1 .ln{display:block;transform-origin:50% 0;animation:lnin .55s cubic-bezier(.2,.7,.2,1) both}
+h1 .ln:nth-child(2){animation-delay:.45s}h1 .ln:nth-child(3){animation-delay:.9s}h1 .ln:nth-child(4){animation-delay:1.45s}
+h1 em{font-style:normal;color:var(--sig)}
+@keyframes lnin{from{opacity:0;transform:rotateX(-80deg) translateY(-.15em)}to{opacity:1;transform:none}}
+.lede{font-size:clamp(17px,1.7vw,20px);color:#d6d5d0;max-width:68ch;margin:26px 0 0}
+.flaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(32px,5vw,52px)}
+.tile{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.val{display:flex;gap:3px;flex-wrap:nowrap}
+.ch{font:700 clamp(30px,4.2vw,50px)/1 var(--mono);color:var(--sig);background:#000;min-width:.78em;padding:.14em .06em .12em;text-align:center;border-radius:3px;position:relative;box-shadow:inset 0 -1px 0 #222}
+.ch::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.09)}
+.ch.sp{background:transparent;min-width:.35em}
+.ch.flip{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.2)}}
+.tlabel{font:700 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 16px/1 var(--disp);font-stretch:88%;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;padding:16px 20px;border-radius:3px;border:2px solid var(--sig);cursor:pointer}
+.btn.pri{background:var(--sig);color:#000}
+.btn.sec{background:transparent;color:var(--sig)}
+.btn .arr{font-family:var(--mono)}
+.status{font:500 13px/1.4 var(--mono);color:var(--mute)}
+.status i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ccf6e;margin-right:8px;font-style:normal;vertical-align:1px}
+@media (max-width:720px){.flaps{grid-template-columns:1fr;gap:8px}.tile{padding:14px 14px 12px;gap:10px}.ch{font-size:30px}}
+</style>
+<main>
+<section class="board" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="eyebrow" data-i="eyebrow">Departures · Barcelona</p>
+    <h1 id="h1" data-i="h1" data-html><span class="ln">Operations</span><span class="ln">Projects</span><span class="ln">Clients</span><em class="ln">In four languages.</em></h1>
+    <p class="lede" data-i="lede">I coordinate projects and international client relationships across customer success, onboarding, hospitality, events and logistics. I guide new clients to full adoption of a product and tackle problems before they become escalations. On the road since 2006: Sicily, São Paulo, Barcelona.</p>
+    <div class="flaps">
+      <div class="tile"><div class="val" data-flap="105%" aria-label="105%"></div><div class="tlabel" data-i="t1">Quality performance rating (QPR) · TDCX</div></div>
+      <div class="tile"><div class="val" data-flap="0" aria-label="0"></div><div class="tlabel" data-i="t2">Client escalations · TDCX</div></div>
+      <div class="tile"><div class="val" data-flap="8.1→9.6" aria-label="8.1 to 9.6"></div><div class="tlabel" data-i="t3">Guest score · I Tre Golfi</div></div>
+    </div>
+    <div class="ctas">
+      <a class="btn pri" href="mailto:totocottone@gmail.com"><span data-i="cta1">Email me</span> <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn sec" href="https://www.linkedin.com/in/cottonesalvatore" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+      <span class="status"><i aria-hidden="true"></i><span data-i="status">Italian market specialist · Open to roles in Barcelona, hybrid or remote EMEA</span></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.tt{padding:clamp(48px,7vw,80px) 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:12px}
+h2{font-weight:800;font-stretch:80%;font-size:clamp(30px,4.4vw,48px);line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.sec-h p{margin:0;color:var(--mute);font:500 13px/1.4 var(--mono)}
+.thead,.row{display:grid;grid-template-columns:118px minmax(0,1.25fr) 150px minmax(0,1.6fr) 170px;gap:20px;align-items:start}
+.thead{font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:14px 0;border-bottom:1px solid var(--rule)}
+.row{padding:18px 0;border-bottom:1px solid var(--rule)}
+.yr{font:700 15px/1.3 var(--mono);color:var(--sig)}
+.role{font-weight:700;font-size:17px;line-height:1.25}
+.role small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:3px}
+.where{font:500 13px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#cfcec9}
+.note{font-size:15px;color:#cfcec9;line-height:1.45}
+.proof{font:700 14px/1.3 var(--mono);text-align:right}
+.proof b{display:inline-block;background:var(--sig);color:#000;padding:5px 7px;border-radius:2px}
+.proof a{display:block;margin-top:8px;font-weight:500;font-size:12px;color:var(--mute);text-underline-offset:3px}
+.proof a:hover{color:var(--ink)}
+@media (max-width:900px){
+ .thead{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"yr proof" "role role" "where where" "note note";gap:6px 16px;padding:20px 0}
+ .yr{grid-area:yr}.role{grid-area:role;margin-top:4px}.where{grid-area:where}.note{grid-area:note;margin-top:4px}.proof{grid-area:proof}
+}
+</style>
+<section class="tt" aria-labelledby="tt-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="tt-h" data-i="tth">Timetable since 2006</h2><p data-i="ttsub">Most recent first</p></div>
+    <div class="thead" aria-hidden="true"><span data-i="c1">Years</span><span data-i="c2">Role</span><span data-i="c3">Station</span><span data-i="c4">What I did</span><span style="text-align:right" data-i="c5">Proof</span></div>
+
+    <div class="row hl"><div class="yr">2025–26</div><div class="role">Product Specialist, Measurement &amp; Signals<small>TDCX</small></div><div class="where">Barcelona</div><div class="note" data-i="r_tdcx">Responsible for the Italian TikTok advertisers in the Measurement department. Troubleshooting for Pixel and App SDK, and client onboarding. Read CPA and ROAS with clients, trained them, and handled VIP escalations to the Product and Engineering teams. QPR combined client satisfaction, first response time, Quality-team review and team-lead rating.</div><div class="proof"><b>QPR 105%</b><br><b style="margin-top:6px">0 <span data-i="esc">escalations</span></b></div></div>
+
+    <div class="row"><div class="yr">2024–25</div><div class="role">Digital Trust &amp; Safety Analyst<small>TELUS Digital</small></div><div class="where">Barcelona</div><div class="note" data-i="r_telus">Content moderation: reviewed online content against safety policies and regulations, worked with cross-functional teams on fraud prevention and trust & safety workflows, and trained new team members.</div><div class="proof"><b>96% <span data-i="acc">accuracy</span></b></div></div>
+
+    <div class="row"><div class="yr">2023</div><div class="role">Purchasing &amp; Logistics Manager<small>SEI</small></div><div class="where">Marsala</div><div class="note" data-i="r_sei">Ran orders, suppliers and deliveries for a restaurant, a bar and a museum, and managed three warehouses. Built the stock system as linked Excel sheets that updated themselves.</div><div class="proof"></div></div>
+
+    <div class="row"><div class="yr">2020–23</div><div class="role" data-i="r_fl_t">Freelance translator &amp; tester</div><div class="where" data-i="remote">Remote</div><div class="note" data-i="r_fl">Translated Portuguese, Spanish and English into Italian. Tested AI tools and automations.</div><div class="proof"></div></div>
+
+    <div class="row hl"><div class="yr">2016–21</div><div class="role">Hospitality Manager<small>I Tre Golfi</small></div><div class="where">San Vito Lo Capo</div><div class="note" data-i="r_tg">Managed two guest properties in a renowned Sicilian seaside resort: guest reception, team management, maintenance and housekeeping, working with the reservations team and the owners. Trained new staff.</div><div class="proof"><b>8.1 → 9.6</b></div></div>
+
+    <div class="row"><div class="yr">2015–16</div><div class="role">Executive Producer &amp; Project Coordinator<small>Teatro a Bordo · Berthi Produção e Arte</small></div><div class="where">Brasil</div><div class="note" data-i="r_tb">National tour of a mobile theatre built in a shipping container. Fundraising, routing, lodging, local partners, and the crew on site.</div><div class="proof"><b>300+ <span data-i="cities">cities</span></b><a href="https://www.diariodolitoral.com.br/variedades/cultura/teatro-a-bordo-leva-magia-do-circo-a-praca-do-bnh-aparecida/" target="_blank" rel="noopener"><span data-i="press">Press</span>: Diário do Litoral ↗</a></div></div>
+
+    <div class="row"><div class="yr">2013–15</div><div class="role">Event Manager<small>Fundação Osesp · Campos do Jordão Winter Festival</small></div><div class="where">São Paulo</div><div class="note" data-i="r_os">Responsible for housing orchestras and groups at Latin America's leading classical music festival. Hotel contracts, allotments, arrivals, transport.</div><div class="proof"><b>600,000 <span data-i="att">attendees</span></b><a href="https://www.jb.com.br/cultura/noticias/2012/07/11/amp/sob-tutela-da-osesp-festival-de-campos-do-jordao-ganha-enfoque-educativo.html" target="_blank" rel="noopener"><span data-i="press2">Press</span>: Jornal do Brasil ↗</a></div></div>
+
+    <div class="row"><div class="yr">2014–15</div><div class="role">Head of International Department<small>Braxil</small></div><div class="where">São Paulo</div><div class="note" data-i="r_bx">Signed new contracts with intellectual property agencies worldwide to register brands and patents in Brazil and abroad.</div><div class="proof"></div></div>
+
+    <div class="row"><div class="yr">2012–14</div><div class="role">Senior Content Translator &amp; Tester<small>Softonic</small></div><div class="where">Barcelona</div><div class="note" data-i="r_sf">Translated and tested software content for Italian users.</div><div class="proof"></div></div>
+
+    <div class="row"><div class="yr">2010–12</div><div class="role">Sales &amp; Logistics Manager<small>GB Services</small></div><div class="where">Trapani</div><div class="note" data-i="r_gb">Sales of excursions and tourist services. Trained and led the sales agents, ran purchasing and supplier contracts.</div><div class="proof"></div></div>
+
+    <div class="row"><div class="yr">2008–10</div><div class="role">UAT Support Tester · Credit Analyst<small>Citi BSSC</small></div><div class="where">Barcelona</div><div class="note" data-i="r_ci">Wrote and ran user acceptance and regression tests for new features. Before that, assessed merchant credit risk for Diners Club Italia.</div><div class="proof"></div></div>
+
+    <div class="row"><div class="yr">2006–07</div><div class="role">Customer &amp; Business Development<small>Ingrassia Apparecchi Acustici</small></div><div class="where">Trapani</div><div class="note" data-i="r_in">Built relationships with doctors and specialists, coordinated a team of sales agents, ran product training events.</div><div class="proof"></div></div>
+  </div>
+</section>
+
+<style>
+.lines{padding:0 0 clamp(48px,7vw,80px)}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.line{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:16px}
+.bul{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--disp);font-stretch:85%;color:#fff}
+.line b{display:block;font-weight:700;font-size:17px;line-height:1.2}
+.line span{font:500 12px/1.3 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.minor{margin:14px 0 0;color:var(--mute);font:500 13px/1.5 var(--mono)}
+@media (max-width:900px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.lgrid{grid-template-columns:1fr}}
+</style>
+<section class="lines" aria-labelledby="ln-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="ln-h" data-i="lnh">Lines served</h2><p data-i="lnsub">Languages I work in</p></div>
+    <div class="lgrid">
+      <div class="line"><div class="bul" style="background:#00a651">IT</div><div><b data-i="l_it">Italian</b><span data-i="native">Native</span></div></div>
+      <div class="line"><div class="bul" style="background:#e2231a">ES</div><div><b data-i="l_es">Spanish</b><span data-i="native2">Native / bilingual</span></div></div>
+      <div class="line"><div class="bul" style="background:#0072ce">PT</div><div><b data-i="l_pt">Portuguese</b><span data-i="native3">Native / bilingual</span></div></div>
+      <div class="line"><div class="bul" style="background:#f5c400;color:#000">EN</div><div><b data-i="l_en">English</b><span data-i="fp">Full professional</span></div></div>
+    </div>
+    <p class="minor" data-i="minor">Also: French and Catalan (basic). Training: Salesforce, SAP S/4HANA, Jira, SQL, project and change management, international port trade (Barcelona Activa, 2026).</p>
+  </div>
+</section>
+
+<style>
+.arrive{background:var(--sig);color:#000}
+.arrive .wrap{padding-top:clamp(44px,7vw,80px);padding-bottom:clamp(44px,7vw,80px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.arrive h2{font-size:clamp(38px,6.6vw,84px);line-height:.95}
+.arrive p{margin:16px 0 0;max-width:46ch;font-size:18px}
+.contact{display:flex;flex-direction:column;gap:10px}
+.mail{font:700 clamp(17px,2.2vw,22px)/1.2 var(--mono);word-break:break-all}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.btn.dk{background:#000;color:var(--sig);border-color:#000}
+.btn.ol{background:transparent;color:#000;border-color:#000}
+.arrive a:focus-visible,.arrive button:focus-visible{outline-color:#000}
+.copied{font:500 13px/1 var(--mono);min-height:13px}
+@media (max-width:760px){.arrive .wrap{grid-template-columns:1fr}}
+</style>
+<section class="arrive" aria-labelledby="ar-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ar-h" data-i="arh">Next stop: your team.</h2>
+      <p data-i="arp">If you need someone to run projects and international clients in Barcelona or across EMEA, write to me. I reply in whichever of my four languages you write in.</p>
+    </div>
+    <div class="contact">
+      <div class="mail">totocottone@gmail.com</div>
+      <div class="row2">
+        <a class="btn dk" href="mailto:totocottone@gmail.com"><span data-i="cta1b">Email me</span></a>
+        <button class="btn ol" type="button" id="copy"><span data-i="copy">Copy address</span></button>
+        <a class="btn ol" href="https://www.linkedin.com/in/cottonesalvatore" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="copied" id="copied" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:28px;font:500 12px/1.5 var(--mono);color:var(--mute)}
+</style>
+<footer><div class="wrap"><span>Salvatore “Toto” Cottone · Barcelona</span><span data-i="foot">Every number on this page comes from my own work record.</span></div></footer>
+
+<script>
+const T={
+it:{eyebrow:"Partenze · Barcellona",h1:"<span class=\"ln\">Operations</span><span class=\"ln\">Progetti</span><span class=\"ln\">Clienti</span><em class=\"ln\">In quattro lingue.</em>",lede:"Coordino progetti e relazioni con clienti internazionali tra customer success, onboarding, hospitality, eventi e logistica. Accompagno i nuovi clienti fino al pieno utilizzo di un prodotto e affronto i problemi prima che diventino escalation. In viaggio dal 2006: Sicilia, San Paolo, Barcellona.",t1:"Valutazione della qualità (QPR) · TDCX",t2:"Escalation dei clienti · TDCX",t3:"Voto degli ospiti · I Tre Golfi",cta1:"Scrivimi",status:"Specialista del mercato italiano · Disponibile a Barcellona, ibrido o remoto EMEA",tth:"Orario dal 2006",ttsub:"Dal più recente",c1:"Anni",c2:"Ruolo",c3:"Stazione",c4:"Cosa ho fatto",c5:"Prova",r_tdcx:"Responsabile degli inserzionisti italiani di TikTok nel dipartimento Measurement. Risoluzione dei problemi di Pixel e App SDK e onboarding dei clienti. Analizzavo con loro CPA e ROAS, li formavo e mi occupavo delle escalation VIP al team Product ed Engineering. Il QPR univa soddisfazione del cliente, tempo di prima risposta, valutazione del reparto Quality e del team leader.",esc:"escalation",r_telus:"Moderazione dei contenuti: valutavo i contenuti online rispetto alle policy di sicurezza e alle normative, collaboravo con team trasversali su prevenzione delle frodi e flussi di trust and safety, e formavo i nuovi colleghi.",acc:"accuratezza",r_sei:"Gestivo ordini, fornitori e consegne per un ristorante, un bar e un museo, e tre magazzini. Ho costruito la gestione delle scorte in fogli Excel collegati che si aggiornavano da soli.",r_fl_t:"Traduttore e tester freelance",remote:"Remoto",r_fl:"Traducevo da portoghese, spagnolo e inglese in italiano. Testavo strumenti di AI e automazioni.",r_tg:"Dirigevo due strutture ricettive in una rinomata località di mare siciliana: accoglienza degli ospiti, coordinamento dei team, manutenzione e pulizie, in collaborazione con l'ufficio prenotazioni e la proprietà. Formavo il nuovo personale.",r_tb:"Tour nazionale di un teatro mobile costruito in un container. Raccolta fondi, itinerario, alloggi, partner locali e la squadra sul posto.",cities:"città",press:"Stampa",press2:"Stampa",r_os:"Responsabile dell'alloggio di orchestre e gruppi per il principale festival di musica classica dell'America Latina. Contratti con gli hotel, allotment, arrivi, trasporti.",att:"presenze",r_bx:"Nuovi contratti con agenzie di proprietà intellettuale nel mondo per registrare marchi e brevetti in Brasile e all'estero.",r_sf:"Traducevo e testavo contenuti software per gli utenti italiani.",r_gb:"Vendita di escursioni e servizi turistici. Formavo e guidavo gli agenti di vendita, gestivo acquisti e contratti con i fornitori.",r_ci:"Scrivevo ed eseguivo test di accettazione e di regressione per le nuove funzionalità. Prima, valutavo il rischio di credito degli esercenti per Diners Club Italia.",r_in:"Costruivo rapporti con medici e specialisti, coordinavo un team di agenti, organizzavo formazioni sui prodotti.",lnh:"Linee servite",lnsub:"Le lingue in cui lavoro",l_it:"Italiano",l_es:"Spagnolo",l_pt:"Portoghese",l_en:"Inglese",native:"Madrelingua",native2:"Madrelingua / bilingue",native3:"Madrelingua / bilingue",fp:"Professionale completo",minor:"Anche: francese e catalano (base). Formazione: Salesforce, SAP S/4HANA, Jira, SQL, gestione di progetti e del cambiamento, commercio internazionale portuale (Barcelona Activa, 2026).",arh:"Prossima fermata: il tuo team.",arp:"Se cerchi qualcuno che gestisca progetti e clienti internazionali a Barcellona o in EMEA, scrivimi. Rispondo in quella delle mie quattro lingue in cui mi scrivi.",cta1b:"Scrivimi",copy:"Copia indirizzo",copied:"Indirizzo copiato.",copyfail:"Copia non riuscita: selezionalo qui sopra.",foot:"Ogni numero di questa pagina viene dal mio percorso di lavoro."},
+es:{eyebrow:"Salidas · Barcelona",h1:"<span class=\"ln\">Operaciones</span><span class=\"ln\">Proyectos</span><span class=\"ln\">Clientes</span><em class=\"ln\">En cuatro idiomas.</em>",lede:"Coordino proyectos y relaciones con clientes internacionales entre customer success, onboarding, hostelería, eventos y logística. Acompaño a los nuevos clientes para que saquen todo el partido a un producto y evito que los problemas se conviertan en escalados. En ruta desde 2006: Sicilia, São Paulo, Barcelona.",t1:"Valoración de calidad (QPR) · TDCX",t2:"Escalados de clientes · TDCX",t3:"Nota de huéspedes · I Tre Golfi",cta1:"Escríbeme",status:"Especialista en el mercado italiano · Disponible en Barcelona, híbrido o remoto EMEA",tth:"Horario desde 2006",ttsub:"Del más reciente",c1:"Años",c2:"Puesto",c3:"Estación",c4:"Qué hice",c5:"Prueba",r_tdcx:"Responsable de los anunciantes italianos de TikTok en el departamento de Measurement. Resolución de incidencias de Pixel y App SDK y onboarding de clientes. Analizaba con ellos CPA y ROAS, los formaba y me ocupaba de los escalados VIP al equipo de Product e Ingeniería. El QPR combinaba satisfacción del cliente, tiempo de primera respuesta, evaluación del equipo de Calidad y del team leader.",esc:"escalados",r_telus:"Moderación de contenidos: evaluaba contenido online según las políticas de seguridad y la normativa, colaboraba con equipos transversales en prevención del fraude y flujos de trust and safety, y formaba a los nuevos compañeros.",acc:"de precisión",r_sei:"Gestionaba pedidos, proveedores y entregas para un restaurante, un bar y un museo, y tres almacenes. Monté el control de stock en hojas de Excel enlazadas que se actualizaban solas.",r_fl_t:"Traductor y tester freelance",remote:"Remoto",r_fl:"Traducía del portugués, español e inglés al italiano. Probaba herramientas de IA y automatizaciones.",r_tg:"Dirigía dos alojamientos en una conocida localidad costera de Sicilia: recepción de huéspedes, gestión de equipos, mantenimiento y limpieza, en coordinación con el equipo de reservas y la propiedad. Formaba al personal nuevo.",r_tb:"Gira nacional de un teatro móvil construido en un contenedor. Captación de fondos, ruta, alojamiento, socios locales y el equipo en destino.",cities:"ciudades",press:"Prensa",press2:"Prensa",r_os:"Responsable del alojamiento de orquestas y grupos para el principal festival de música clásica de América Latina. Contratos con hoteles, cupos, llegadas, transporte.",att:"asistentes",r_bx:"Nuevos contratos con agencias de propiedad intelectual de todo el mundo para registrar marcas y patentes en Brasil y en el extranjero.",r_sf:"Traducía y probaba contenidos de software para usuarios italianos.",r_gb:"Venta de excursiones y servicios turísticos. Formaba y dirigía a los agentes de ventas, gestionaba compras y contratos con proveedores.",r_ci:"Escribía y ejecutaba pruebas de aceptación y de regresión de nuevas funcionalidades. Antes, evaluaba el riesgo de crédito de comercios para Diners Club Italia.",r_in:"Creaba relaciones con médicos y especialistas, coordinaba un equipo de agentes, organizaba formaciones de producto.",lnh:"Líneas en servicio",lnsub:"Idiomas en los que trabajo",l_it:"Italiano",l_es:"Español",l_pt:"Portugués",l_en:"Inglés",native:"Nativo",native2:"Nativo / bilingüe",native3:"Nativo / bilingüe",fp:"Profesional completo",minor:"También: francés y catalán (básico). Formación: Salesforce, SAP S/4HANA, Jira, SQL, gestión de proyectos y del cambio, comercio internacional portuario (Barcelona Activa, 2026).",arh:"Próxima parada: tu equipo.",arp:"Si buscas a alguien que gestione proyectos y clientes internacionales en Barcelona o en EMEA, escríbeme. Respondo en el idioma de los cuatro en que me escribas.",cta1b:"Escríbeme",copy:"Copiar dirección",copied:"Dirección copiada.",copyfail:"No se pudo copiar: selecciónala arriba.",foot:"Cada número de esta página sale de mi trayectoria laboral."},
+pt:{eyebrow:"Partidas · Barcelona",h1:"<span class=\"ln\">Operações</span><span class=\"ln\">Projetos</span><span class=\"ln\">Clientes</span><em class=\"ln\">Em quatro idiomas.</em>",lede:"Coordeno projetos e relações com clientes internacionais entre customer success, onboarding, hotelaria, eventos e logística. Acompanho os novos clientes até eles aproveitarem tudo o que um produto oferece e resolvo os problemas antes que virem escalonamentos. Na estrada desde 2006: Sicília, São Paulo, Barcelona.",t1:"Avaliação de qualidade (QPR) · TDCX",t2:"Escalonamentos de clientes · TDCX",t3:"Nota dos hóspedes · I Tre Golfi",cta1:"Me escreva",status:"Especialista no mercado italiano · Disponível em Barcelona, híbrido ou remoto EMEA",tth:"Horários desde 2006",ttsub:"Do mais recente",c1:"Anos",c2:"Cargo",c3:"Estação",c4:"O que fiz",c5:"Prova",r_tdcx:"Responsável pelos anunciantes italianos do TikTok no departamento de Measurement. Resolução de problemas de Pixel e App SDK e onboarding de clientes. Analisava com eles CPA e ROAS, treinava-os e cuidava dos escalonamentos VIP para a equipe de Produto e Engenharia. O QPR combinava satisfação do cliente, tempo de primeira resposta, avaliação da equipe de Qualidade e do team leader.",esc:"escalonamentos",r_telus:"Moderação de conteúdo: avaliava conteúdo online segundo as políticas de segurança e a regulamentação, colaborava com equipes multifuncionais na prevenção de fraudes e nos fluxos de trust and safety, e treinava os novos colegas.",acc:"de precisão",r_sei:"Gerenciava pedidos, fornecedores e entregas de um restaurante, um bar e um museu, além de três armazéns. Montei o controle de estoque em planilhas de Excel interligadas, que se atualizavam automaticamente.",r_fl_t:"Tradutor e tester freelance",remote:"Remoto",r_fl:"Traduzia do português, espanhol e inglês para o italiano. Testava ferramentas de IA e automações.",r_tg:"Dirigia dois estabelecimentos de hospedagem numa conhecida cidade litorânea da Sicília: recepção dos hóspedes, gestão das equipes, manutenção e limpeza, em parceria com a equipe de reservas e os proprietários. Treinava os novos funcionários.",r_tb:"Turnê nacional de um teatro móvel construído num contêiner. Captação de recursos, roteiro, hospedagem, parceiros locais e a equipe no local.",cities:"cidades",press:"Imprensa",press2:"Imprensa",r_os:"Responsável pela hospedagem de orquestras e grupos no principal festival de música clássica da América Latina. Contratos com hotéis, allotments, chegadas, transporte.",att:"pessoas de público",r_bx:"Novos contratos com agências de propriedade intelectual no mundo todo para registrar marcas e patentes no Brasil e no exterior.",r_sf:"Traduzia e testava conteúdo de software para usuários italianos.",r_gb:"Venda de passeios e serviços turísticos. Treinava e liderava os agentes de vendas, cuidava de compras e contratos com fornecedores.",r_ci:"Escrevia e executava testes de aceitação e de regressão de novas funcionalidades. Antes, avaliava o risco de crédito de estabelecimentos para o Diners Club Itália.",r_in:"Construía relações com médicos e especialistas, coordenava uma equipe de agentes, organizava treinamentos de produto.",lnh:"Linhas atendidas",lnsub:"Idiomas em que trabalho",l_it:"Italiano",l_es:"Espanhol",l_pt:"Português",l_en:"Inglês",native:"Nativo",native2:"Nativo / bilíngue",native3:"Nativo / bilíngue",fp:"Profissional pleno",minor:"Também: francês e catalão (básico). Formação: Salesforce, SAP S/4HANA, Jira, SQL, gestão de projetos e de mudanças, comércio internacional portuário (Barcelona Activa, 2026).",arh:"Próxima parada: o seu time.",arp:"Se você procura alguém para gerir projetos e clientes internacionais em Barcelona ou na EMEA, me escreva. Respondo em qualquer um dos meus quatro idiomas.",cta1b:"Me escreva",copy:"Copiar endereço",copied:"Endereço copiado.",copyfail:"Não deu para copiar: selecione acima.",foot:"Cada número desta página vem do meu histórico de trabalho."}
+};
+const EN={};document.querySelectorAll("[data-i]").forEach(e=>{EN[e.dataset.i]=e.hasAttribute("data-html")?e.innerHTML:e.textContent});
+EN.copied="Address copied.";EN.copyfail="Couldn't copy: select it above.";T.en=EN;
+let cur="en";
+function setLang(l){cur=l;const d=T[l];document.documentElement.lang=l;
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=d[e.dataset.i];if(v==null)return;e.hasAttribute("data-html")?e.innerHTML=v:e.textContent=v});
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+ try{localStorage.setItem("sc-lang",l)}catch(e){}
+ if(location.hash!=="#"+l&&l!=="en")history.replaceState(null,"","#"+l);else if(l==="en"&&location.hash)history.replaceState(null,"",location.pathname+location.search);
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let start=(location.hash||"").slice(1);if(!T[start]){try{start=localStorage.getItem("sc-lang")||""}catch(e){start=""}}
+if(T[start]&&start!=="en")setLang(start);
+
+/* split-flap: final value is written first, so the board is complete at rest */
+const GLY="0123456789.%→ ";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("[data-flap]").forEach((el,ti)=>{
+ const chars=[...el.dataset.flap];
+ const cells=chars.map(c=>{const s=document.createElement("span");s.className="ch"+(c===" "?" sp":"");s.textContent=c;s.setAttribute("aria-hidden","true");el.appendChild(s);return s});
+ if(reduce)return;
+ cells.forEach((s,i)=>{const fin=s.textContent;if(fin===" ")return;let n=6+i*2+ti*3;
+  const tick=()=>{if(n--<=0){s.textContent=fin;s.classList.remove("flip");return}
+   s.textContent=GLY[Math.floor(Math.random()*12)];s.classList.remove("flip");void s.offsetWidth;s.classList.add("flip");setTimeout(tick,70)};
+  setTimeout(tick,250)});
+});
+
+/* Barcelona clock */
+const fmt=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
+const ck=document.getElementById("clock");const upd=()=>{ck.textContent=fmt.format(new Date())};upd();setInterval(upd,15000);
+
+/* copy email */
+document.getElementById("copy").addEventListener("click",async()=>{const o=document.getElementById("copied");
+ try{await navigator.clipboard.writeText("totocottone@gmail.com");o.textContent=T[cur].copied}catch(e){o.textContent=T[cur].copyfail}});
+</script>
+</body>
+</html>
